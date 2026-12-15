@@ -64,7 +64,7 @@ jobs:
           
           # 6.1. Build & pre-install AiraLang S1 Duo Native Systems Engine into Airlys OS
           echo "Building AiraLang S1 Duo Native Engine for Airlys OS..."
-          git clone --depth 1 https://github.com/adameehanairagroup/Airalang.git /tmp/airalang-build
+          git clone --depth 1 https://github.com/sulekhaadameehan123-star/Airalang.git /tmp/airalang-build
           cd /tmp/airalang-build/s1duo
           make
           mkdir -p "$GITHUB_WORKSPACE/build_profile/airootfs/usr/bin"
