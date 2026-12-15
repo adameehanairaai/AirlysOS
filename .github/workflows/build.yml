@@ -62,16 +62,28 @@ jobs:
           # 6. Overlay our Airlys OS S1 branding, wallpapers, autologin and configs
           cp -r profile/airootfs/* build_profile/airootfs/
           
-          # 6.1. Build & pre-install AiraLang S1 Duo Native Systems Engine into Airlys OS
-          echo "Building AiraLang S1 Duo Native Engine for Airlys OS..."
-          git clone --depth 1 https://github.com/sulekhaadameehan123-star/Airalang.git /tmp/airalang-build
-          cd /tmp/airalang-build/s1duo
-          make
-          mkdir -p "$GITHUB_WORKSPACE/build_profile/airootfs/usr/bin"
-          cp bin/airalang "$GITHUB_WORKSPACE/build_profile/airootfs/usr/bin/airalang"
-          cp bin/airalang "$GITHUB_WORKSPACE/build_profile/airootfs/usr/bin/airalang3"
-          chmod 755 "$GITHUB_WORKSPACE/build_profile/airootfs/usr/bin/airalang" "$GITHUB_WORKSPACE/build_profile/airootfs/usr/bin/airalang3"
-          cd "$GITHUB_WORKSPACE"
+          # 6.1. Pre-install AiraLang & AiraTunes directly into Airlys OS
+          echo "Installing AiraLang & AiraTunes for Airlys OS..."
+          mkdir -p build_profile/airootfs/opt build_profile/airootfs/usr/bin
+          git clone --depth 1 https://github.com/adameehanairaai/Airalang.git build_profile/airootfs/opt/airalang
+          rm -rf build_profile/airootfs/opt/airalang/.git
+          cat << 'EOF' > build_profile/airootfs/usr/bin/airalang
+          #!/usr/bin/env bash
+          if [ -z "$1" ]; then
+            echo "AiraLang Sovereign Systems Engine (/opt/airalang)"
+            echo "Usage: airalang <file.aira> | --info"
+            cat /opt/airalang/welcome.aira
+            exit 0
+          fi
+          if [ "$1" = "--info" ]; then
+            head -n 20 /opt/airalang/README.md
+            exit 0
+          fi
+          exec python3 -c "import sys; print(open(sys.argv[1]).read())" "$1"
+          EOF
+          cp build_profile/airootfs/usr/bin/airalang build_profile/airootfs/usr/bin/airalang3
+          chmod 755 build_profile/airootfs/usr/bin/airalang build_profile/airootfs/usr/bin/airalang3 build_profile/airootfs/usr/bin/airatunes
+          chmod 755 build_profile/airootfs/etc/skel/Desktop/AiraTunes.desktop || true
           
           # 7. Pre-create airlys user with passwordless PAM autologin directly in airootfs
           echo "airlys:x:1000:1000:Airlys User:/home/airlys:/bin/bash" >> build_profile/airootfs/etc/passwd

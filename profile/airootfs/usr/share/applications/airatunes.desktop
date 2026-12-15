@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AiraTunes
+Comment=Stream Music on Airlys OS
+Exec=konsole -e /usr/bin/airatunes
+Icon=multimedia-audio-player
+Terminal=false
+Categories=AudioVideo;Audio;Music;Player;
